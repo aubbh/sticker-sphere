@@ -226,7 +226,7 @@ p {
 }
 
 .inventoryCard h2,
-p {
+.inventoryCard p {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
