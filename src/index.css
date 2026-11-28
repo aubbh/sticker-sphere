@@ -212,16 +212,49 @@ p {
 .gridView {
   /* border: solid 2px blue; */
   display: grid;
-  grid-template-columns: auto auto auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .inventoryCard {
   border: solid 1px black;
   padding: 1rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.inventoryCard h2,
+p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .inventoryImg img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
+  object-fit: contain;
+}
+
+.inventoryImg {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 768px) {
+  .gridView {
+    grid-template-columns: repeat(auto-fill, minmax(30svh, 1fr));
+  }
+
+  .inventoryCard {
+    height: 40svh;
+  }
+
+  .inventoryImg {
+    aspect-ratio: auto;
+  }
 }

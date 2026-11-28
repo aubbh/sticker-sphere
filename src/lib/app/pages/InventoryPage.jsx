@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import NavBar from "../components/NavBar";
 import InventoryCard from "../components/InventoryCard";
 import { supabase } from "../../services/supabaseClient";
+import NavBar from "../components/Navbar";
 
 function InventoryPage() {
     const [stickers, setStickers] = useState([]);
