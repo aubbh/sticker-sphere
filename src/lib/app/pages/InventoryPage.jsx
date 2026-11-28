@@ -54,9 +54,14 @@ function InventoryPage() {
                     <p>Chargement des stickers...</p>
                 ) : (
                     <div className="gridView">
-                        {stickers.map((sticker) => (
-                            <InventoryCard key={sticker.id} sticker={sticker} />
-                        ))}
+                        {stickers.sort(function (a, b) {
+                            if (a.name.toLowerCase() < b.name.toLowerCase()) return -1;
+                            if (a.name.toLowerCase() > b.name.toLowerCase()) return 1;
+                            return 0;
+                        })
+                            .map((sticker) => (
+                                <InventoryCard key={sticker.id} sticker={sticker} />
+                            ))}
                     </div>
                 )}
             </div>
