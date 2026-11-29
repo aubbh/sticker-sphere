@@ -1,4 +1,5 @@
 import { supabase } from "../../services/supabaseClient";
+import { Link } from 'react-router-dom';
 
 function InventoryCard({ sticker }) {
     const variants = sticker.variant || [];
@@ -21,19 +22,23 @@ function InventoryCard({ sticker }) {
     )];
 
     return (
-        <div className="inventoryCard">
-            <div className="inventoryImg">
-                {imageUrl && (
-                    <img src={imageUrl} alt={sticker.name || "Sticker"} />
-                )}
+        <Link
+            to={`/inventory/${sticker.id}`} sticker={sticker}
+        >
+            <div className="inventoryCard">
+                <div className="inventoryImg">
+                    {imageUrl && (
+                        <img src={imageUrl} alt={sticker.name || "Sticker"} />
+                    )}
+                </div>
+                <div className="spaceHeightM"></div>
+                <h2>{sticker.name}</h2>
+                <div className="spaceHeightS"></div>
+                <p>Styles : {styles.join(", ")}</p>
+                <p>Tailles : {sizes.join(", ")}</p>
+                <p>Lamination : {laminations.join(", ")}</p>
             </div>
-            <div className="spaceHeightM"></div>
-            <h2>{sticker.name}</h2>
-            <div className="spaceHeightS"></div>
-            <p>Styles : {styles.join(", ")}</p>
-            <p>Tailles : {sizes.join(", ")}</p>
-            <p>Lamination : {laminations.join(", ")}</p>
-        </div>
+        </Link >
     );
 }
 

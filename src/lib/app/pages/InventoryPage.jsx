@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import InventoryCard from "../components/InventoryCard";
 import { supabase } from "../../services/supabaseClient";
-import NavBar from "../components/Navbar";
+import NavBar from './../components/NavBar.jsx'
 
 function InventoryPage() {
     const [stickers, setStickers] = useState([]);
@@ -61,6 +61,7 @@ function InventoryPage() {
                         })
                             .map((sticker) => (
                                 <InventoryCard key={sticker.id} sticker={sticker} />
+
                             ))}
                     </div>
                 )}
