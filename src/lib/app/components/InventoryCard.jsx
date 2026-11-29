@@ -23,7 +23,7 @@ function InventoryCard({ sticker }) {
 
     return (
         <Link
-            to={`/inventory/${sticker.id}`} sticker={sticker}
+            to={`/inventory/${sticker.id}`} state={{ sticker }}
         >
             <div className="inventoryCard">
                 <div className="inventoryImg">

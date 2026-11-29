@@ -232,17 +232,24 @@ p {
   text-overflow: ellipsis;
 }
 
-.inventoryImg img {
+.inventoryImg img,
+.variantImg img {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: contain;
 }
 
-.inventoryImg {
+.inventoryImg,
+.variantImg {
   flex: 1;
   min-height: 0;
   aspect-ratio: 1 / 1;
+  max-height: 50svh;
+}
+
+.variantImg {
+  width: 100%;
 }
 
 @media (min-width: 768px) {
@@ -262,4 +269,26 @@ p {
 a {
   text-decoration: none;
   color: #000000;
+}
+
+.styleSelector {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+.styleSelector button {
+  background: none;
+  color: inherit;
+  border: solid 1px var(--text);
+  border-radius: 15px;
+  padding: 3px 10px;
+  font: inherit;
+  cursor: pointer;
+  outline: inherit;
+}
+
+.styleSelector .active {
+  background-color: var(--text);
+  color: var(--bg);
 }
