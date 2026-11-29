@@ -25,7 +25,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --navbarHeight: 10svh;
+  --navbarHeight: 6svh;
 
   @media (max-width: 1024px) {
     font-size: 14px;
@@ -75,8 +75,8 @@ body {
 
 h1,
 h2 {
-  font-family: var(--heading);
-  font-weight: 500;
+  font-family: 6ar(--heading);
+  font-weight: 700;
   color: var(--text-h);
 }
 
@@ -84,12 +84,12 @@ h1 {
   font-size: 36px;
   letter-spacing: -1.68px;
   text-align: start;
-  border: solid 1px;
+  /* border: solid 1px; */
   margin: 0;
-  font-weight: 500;
+  font-weight: 600;
 
   @media (max-width: 400px) {
-    font-size: 26px;
+    font-size: 30px;
     margin: 0;
   }
 }
@@ -99,6 +99,8 @@ h2 {
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
+  font-weight: 500;
+  text-align: start;
 
   @media (max-width: 1024px) {
     font-size: 20px;
@@ -130,12 +132,13 @@ p {
   padding: var(--paddingFromDeviceLimits) var(--paddingFromDeviceLimits) 0 var(--paddingFromDeviceLimits);
   height: 100%;
   width: 100%;
+  overflow: scroll;
 }
 
 /* ------------ NAVBAR ------------ */
 
 .navbar {
-  height: calc(var(--navbarHeight)+var(--paddingFromDeviceLimits));
+  height: calc(var(--navbarHeight) + var(--paddingFromDeviceLimits));
   width: 100%;
   bottom: 0px;
   background-color: var(--bg);
@@ -147,8 +150,11 @@ p {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
+  align-items: center;
+  height: 100%;
+  width: 100%;
   margin: 0;
-  padding: var(--paddingFromDeviceLimits) 0;
+  padding: 0;
 }
 
 .navbar li {
@@ -204,16 +210,85 @@ p {
 }
 
 .gridView {
-  border: solid 2px blue;
+  /* border: solid 2px blue; */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .inventoryCard {
-  border: solid 1px magenta;
+  border: solid 1px black;
   padding: 1rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.inventoryImg img {
+.inventoryCard h2,
+.inventoryCard p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.inventoryImg img,
+.variantImg img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
+  object-fit: contain;
+}
+
+.inventoryImg,
+.variantImg {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  max-height: 50svh;
+}
+
+.variantImg {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .gridView {
+    grid-template-columns: repeat(auto-fill, minmax(30svh, 1fr));
+  }
+
+  .inventoryCard {
+    height: 40svh;
+  }
+
+  .inventoryImg {
+    aspect-ratio: auto;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: #000000;
+}
+
+.styleSelector {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+.styleSelector button {
+  background: none;
+  color: inherit;
+  border: solid 1px var(--text);
+  border-radius: 15px;
+  padding: 3px 10px;
+  font: inherit;
+  cursor: pointer;
+  outline: inherit;
+}
+
+.styleSelector .active {
+  background-color: var(--text);
+  color: var(--bg);
 }

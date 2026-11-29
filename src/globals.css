@@ -1,6 +1,21 @@
 /* ------------- PADDINGS --------------- */
 
+.spaceHeightXL {
+    height: 2rem;
+    /* border: solid 1px red; */
+}
+
 .spaceHeightL {
     height: 1.5rem;
-    border: solid 1px red;
+    /* border: solid 1px red; */
+}
+
+.spaceHeightM {
+    height: 1rem;
+    /* border: solid 1px blue; */
+}
+
+.spaceHeightS {
+    height: 0.5rem;
+    /* border: solid 1px yellowgreen; */
 }
