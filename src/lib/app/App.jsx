@@ -7,8 +7,11 @@ const App = () => (
   <Router>
     <Routes>
       <Route exact path="/" element={<Auth />} />
+
       <Route exact path="/inventory" element={<InventoryPage />} />
       <Route exact path="/inventory/:id" element={<InventoryCardPage />} />
+
+      {/* <Route exact path="/ranking" element={} /> */}
     </Routes>
   </Router>
 );
