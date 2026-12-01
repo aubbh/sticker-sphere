@@ -6,7 +6,7 @@ import 'leaflet/styles.css';
 import pinUrl from '../../assets/icons/pin.svg';
 import newPinUrl from '../../assets/icons/newPin.svg';
 import profileUrl from '../../assets/icons/profile.svg';
-import BottomDrawer from './components/BottomDrawer.jsx';
+import { BottomDrawer } from './components/BottomDrawer.jsx';
 
 function MapView() {
     const [buttonText, setButtonText] = useState("EDIT : OFF");

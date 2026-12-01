@@ -17,12 +17,31 @@ function BottomDrawer({ state = "closed", point, onClose }) {
                 background: 'white',
                 overflow: 'hidden',
                 zIndex: 1000, // above the Leaflet map
+                outline: 'solid 1px black'
             }}
         >
+            <div className="spaceHeightL"></div>
+            <center><HorizontalLine /></center>
+
+            <div className="spaceHeightL"></div>
             <h1>Taille drawer: {DrawerSize[state]}</h1>
             {point && <p>Point #{point.id} ({point.lat}, {point.lng})</p>}
         </div>
     );
 }
 
-export default BottomDrawer;
+function HorizontalLine() {
+    return (
+        <div
+            style={{
+                height: '4px',
+                width: '30%',
+                background: 'black',
+                borderRadius: '50px'
+            }}
+        >
+        </div>
+    );
+}
+
+export { BottomDrawer, HorizontalLine };
