@@ -6,6 +6,7 @@ import 'leaflet/styles.css';
 import pinUrl from '../../assets/icons/pin.svg';
 import newPinUrl from '../../assets/icons/newPin.svg';
 import profileUrl from '../../assets/icons/profile.svg';
+import BottomDrawer from './components/BottomDrawer.jsx';
 
 function MapView() {
     const [buttonText, setButtonText] = useState("EDIT : OFF");
@@ -15,6 +16,7 @@ function MapView() {
     const tempNewPoint = useRef(null)
     const map = useRef()
     const [position, setPosition] = useState(null)
+    const [selectedPoint, setSelectedPoint] = useState(null)
 
     var classicIcon = new Icon({
         iconUrl: pinUrl,
@@ -71,7 +73,13 @@ function MapView() {
             points.current.clearLayers()
             data.forEach(element => {
                 console.log(element);
-                new Marker([element.lat, element.lng], { icon: classicIcon }).addTo(points.current);
+                new Marker([element.lat, element.lng], { icon: classicIcon })
+                    .on('click', () => {
+                        if (editMode.current) return;   // does not open the drawer when edit: on
+                        setSelectedPoint(element)
+                    }
+                    )
+                    .addTo(points.current);
             });
         }
     }
@@ -96,6 +104,7 @@ function MapView() {
                 map.current.setView(e.latlng)
             }
             else {
+                setSelectedPoint(null)
                 console.log("CREATION IMPOSSIBLE")
             }
         }
@@ -111,15 +120,15 @@ function MapView() {
         function onLocationFound(e) {
             const radius = e.accuracy;
 
-            new Marker(e.latlng, {icon: profileIcon}).addTo(map.current);
-                // .bindPopup("You are within " + radius + " meters from this point").openPopup();
+            new Marker(e.latlng, { icon: profileIcon }).addTo(map.current);
+            // .bindPopup("You are within " + radius + " meters from this point").openPopup();
 
-            new Circle(e.latlng, {radius}).addTo(map.current);
+            new Circle(e.latlng, { radius }).addTo(map.current);
         }
 
         map.current.on('locationfound', onLocationFound);
-        map.current.locate({setView: true, maxZoom: 16});
-        
+        map.current.locate({ setView: true, maxZoom: 16 });
+
 
         return () => {
             map.current.remove();
@@ -161,6 +170,11 @@ function MapView() {
                 />
             )
             }
+            <BottomDrawer
+                state={selectedPoint ? "peek" : "closed"}
+                point={selectedPoint}
+                onClose={() => setSelectedPoint(null)}
+            />
         </>
     )
 }
