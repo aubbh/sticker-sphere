@@ -76,6 +76,7 @@ function MapView() {
                 new Marker([element.lat, element.lng], { icon: classicIcon })
                     .on('click', () => {
                         if (editMode.current) return;   // does not open the drawer when edit: on
+                        console.log(element)
                         setSelectedPoint(element)
                     }
                     )

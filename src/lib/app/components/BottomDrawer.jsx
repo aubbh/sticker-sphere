@@ -1,3 +1,5 @@
+import { supabase } from "../../services/supabaseClient";
+
 const DrawerSize = {
     open: 100,
     peek: 30,
@@ -5,6 +7,12 @@ const DrawerSize = {
 }
 
 function BottomDrawer({ state = "closed", point, onClose }) {
+    const imageUrl = point?.image
+        ? supabase.storage
+            .from("points")
+            .getPublicUrl(point.image)?.data.publicUrl
+        : "";
+
     return (
         <div
             style={{
@@ -20,12 +28,37 @@ function BottomDrawer({ state = "closed", point, onClose }) {
                 outline: 'solid 1px black'
             }}
         >
-            <div className="spaceHeightL"></div>
+            <div className="spaceHeightM"></div>
             <center><HorizontalLine /></center>
-
             <div className="spaceHeightL"></div>
-            <h1>Taille drawer: {DrawerSize[state]}</h1>
-            {point && <p>Point #{point.id} ({point.lat}, {point.lng})</p>}
+
+            <div style={{
+                display: 'flex',
+                justifyContent: 'space-around'
+            }}>
+                <div>
+                    {imageUrl && <img src={imageUrl} alt="" style={{
+                        height: '23svh',
+                        width: '50svw',
+                        objectFit: 'cover',
+                        objectPosition: 'center',
+                        display: 'block',
+                        padding: '0 1.5rem'
+                    }} />}
+                </div>
+                <div style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-around'
+                }}>
+                    <div>
+                        <button>Vu aujourd'hui</button>
+                    </div>
+                    <div>
+                        <button>Signaler</button>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
